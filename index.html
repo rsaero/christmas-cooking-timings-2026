@@ -13,7 +13,7 @@
   h1 { margin: 0; font-size: 2rem; }
   .subtitle { color: #aaa; margin-top: 6px; font-size: 0.95rem; }
   .container { position: relative; width: 1800px; margin: 10px auto 40px; padding: 0 20px 40px; }
-  .time-axis { position: relative; height: 60px; margin-left: 340px; margin-right: 40px; }
+  .time-axis { position: relative; height: 60px; margin-left: 340px; margin-right: 0; }
   .time-line { position: absolute; top: 40px; left: 0; right: 0; height: 3px; background: white; }
   .tick { position: absolute; top: 32px; width: 2px; height: 16px; background: white; }
   .tick.minor { height: 10px; top: 35px; background: #ddd; width: 1px; }
@@ -61,7 +61,7 @@ const START_HOUR = 9;
 const END_HOUR = 13.5;
 const TOTAL = END_HOUR - START_HOUR;
 const AXIS_LEFT = 340;
-const AXIS_RIGHT_MARGIN = 40;
+const AXIS_RIGHT_MARGIN = 0;
 const TARGET = new Date(Date.UTC(2026, 11, 25, 0, 0, 0));
 
 function hourToPercent(hour) { return ((hour - START_HOUR) / TOTAL) * 100; }
