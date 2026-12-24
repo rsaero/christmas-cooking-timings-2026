@@ -6,184 +6,40 @@
 <title>Christmas Day Cooking Timings 2026</title>
 <style>
   * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    background: #1a1a2e;
-    color: #eee;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    overflow-x: auto;
-  }
-  header {
-    text-align: center;
-    padding: 20px 10px 10px;
-  }
+  html, body { height: 100%; overflow: hidden; margin: 0; background: #1a1a2e; color: #eee; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .scale-wrapper { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+  .scale-content { transform-origin: center center; }
+  header { text-align: center; padding: 20px 10px 10px; }
   h1 { margin: 0; font-size: 2rem; }
   .subtitle { color: #aaa; margin-top: 6px; font-size: 0.95rem; }
-  .container {
-    position: relative;
-    width: 100%;
-    max-width: 1180px; /* fits 11" iPad Pro landscape */
-    margin: 10px auto 40px;
-    padding: 0 10px 20px;
-  }
-  .time-axis {
-    position: relative;
-    height: 46px;
-    margin-left: 200px;
-    margin-right: 10px;
-  }
-  .time-line {
-    position: absolute;
-    top: 30px;
-    left: 0; right: 0;
-    height: 3px;
-    background: white;
-  }
-  .tick {
-    position: absolute;
-    top: 22px;
-    width: 2px;
-    height: 16px;
-    background: white;
-  }
-  .tick.minor {
-    height: 10px;
-    top: 25px;
-    background: #ddd;
-    width: 1px;
-  }
-  .tick-label {
-    position: absolute;
-    top: 0;
-    font-size: 14px;
-    transform: translateX(-50%);
-    white-space: nowrap;
-  }
-  .ready-label {
-    position: absolute;
-    top: -10px;
-    right: -10px;
-    font-weight: bold;
-    font-size: 15px;
-  }
-  .section {
-    display: flex;
-    align-items: center;
-    margin: 18px 0;
-    min-height: 56px;
-  }
-  .title-box {
-    width: 180px;
-    min-height: 56px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    font-size: 15px;
-    color: #111;
-    flex-shrink: 0;
-    margin-right: 10px;
-  }
+  .container { position: relative; width: 1800px; margin: 10px auto 40px; padding: 0 20px 40px; }
+  .time-axis { position: relative; height: 50px; margin-left: 360px; margin-right: 40px; }
+  .time-line { position: absolute; top: 30px; left: 0; right: 0; height: 3px; background: white; }
+  .tick { position: absolute; top: 22px; width: 2px; height: 16px; background: white; }
+  .tick.minor { height: 10px; top: 25px; background: #ddd; width: 1px; }
+  .tick-label { position: absolute; top: 0; font-size: 14px; transform: translateX(-50%); white-space: nowrap; }
+  .ready-label { position: absolute; top: -10px; right: -10px; font-weight: bold; font-size: 18px; }
+  .section { display: flex; align-items: center; margin: 18px 0; min-height: 56px; }
+  .title-box { width: 320px; min-height: 56px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-weight: bold; font-size: 18px; color: #111; flex-shrink: 0; margin-right: 20px; }
   .title-box small { font-size: 13px; font-weight: normal; }
-  .timeline-area {
-    flex: 1;
-    position: relative;
-    height: 40px;
-  }
-  .timeline-line {
-    position: absolute;
-    top: 50%;
-    left: 0; right: 0;
-    height: 2px;
-    transform: translateY(-50%);
-  }
-  .bar {
-    position: absolute;
-    top: 50%;
-    height: 28px;
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 600;
-    color: #111;
-    cursor: pointer;
-    border-radius: 2px;
-    user-select: none;
-  }
-  .bar.completed {
-    opacity: 0.45;
-    text-decoration: line-through;
-  }
-  .dot {
-    position: absolute;
-    top: 50%;
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    transform: translate(-50%, -50%);
-    cursor: pointer;
-    border: 2px solid currentColor;
-    background: #1a1a2e;
-  }
+  .timeline-area { flex: 1; position: relative; height: 40px; }
+  .timeline-line { position: absolute; top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
+  .bar { position: absolute; top: 50%; height: 28px; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #111; cursor: pointer; border-radius: 2px; user-select: none; }
+  .bar.completed { opacity: 0.45; text-decoration: line-through; }
+  .dot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); cursor: pointer; border: 2px solid currentColor; background: #1a1a2e; }
   .dot.filled { background: currentColor; }
   .dot.completed { opacity: 0.4; }
-  .event-label {
-    position: absolute;
-    top: -22px;
-    font-size: 12px;
-    white-space: nowrap;
-    transform: translateX(-50%);
-    cursor: pointer;
-  }
+  .event-label { position: absolute; top: -22px; font-size: 12px; white-space: nowrap; transform: translateX(-50%); cursor: pointer; }
   .event-label.completed { text-decoration: line-through; opacity: 0.5; }
-  .now-line {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    width: 3px;
-    background: #ff4081;
-    z-index: 20;
-    pointer-events: none;
-    box-shadow: 0 0 8px #ff4081;
-  }
-  .now-label {
-    position: absolute;
-    top: -18px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #ff4081;
-    color: white;
-    font-size: 11px;
-    padding: 2px 6px;
-    border-radius: 3px;
-    white-space: nowrap;
-  }
-  .sub-label {
-    position: absolute;
-    left: 0;
-    top: -18px;
-    font-size: 14px;
-    font-weight: 600;
-    color: inherit;
-  }
-  footer {
-    text-align: center;
-    color: #888;
-    font-size: 13px;
-    padding-bottom: 20px;
-  }
-
-  @media (max-width: 1200px) {
-    .container { max-width: 100%; }
-    .title-box { width: 160px; font-size: 14px; }
-    .time-axis { margin-left: 180px; }
-  }
+  .now-line { position: absolute; top: 0; bottom: 0; width: 3px; background: #ff4081; z-index: 20; pointer-events: none; box-shadow: 0 0 8px #ff4081; }
+  .now-label { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); background: #ff4081; color: white; font-size: 11px; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+  .sub-label { position: absolute; left: 0; top: -18px; font-size: 14px; font-weight: 600; color: inherit; }
+  footer { text-align: center; color: #888; font-size: 13px; padding-bottom: 20px; }
 </style>
 </head>
 <body>
+<div class="scale-wrapper">
+<div class="scale-content" id="scaleContent">
 <header>
   <h1>Christmas Day Cooking Timings 2026</h1>
   <div class="subtitle">Live time bar based on UTC · Click any event to mark complete</div>
@@ -196,24 +52,22 @@
 </div>
 
 <footer>Times are relative to 25 December 2026 (UTC). Progress updates every second.</footer>
+</div>
+</div>
 
 <script>
 const START_HOUR = 9;
 const END_HOUR = 13.5;
 const TOTAL = END_HOUR - START_HOUR;
-const AXIS_LEFT = 200;
-const AXIS_RIGHT_MARGIN = 20;
-
+const AXIS_LEFT = 360;
+const AXIS_RIGHT_MARGIN = 40;
 const TARGET = new Date(Date.UTC(2026, 11, 25, 0, 0, 0));
 
-function hourToPercent(hour) {
-  return ((hour - START_HOUR) / TOTAL) * 100;
-}
+function hourToPercent(hour) { return ((hour - START_HOUR) / TOTAL) * 100; }
 function hourToX(hour, containerWidth) {
   const usable = containerWidth - AXIS_LEFT - AXIS_RIGHT_MARGIN;
   return AXIS_LEFT + (hour - START_HOUR) / TOTAL * usable;
 }
-
 function fmt(hour) {
   const h = Math.floor(hour);
   const m = Math.round((hour - h) * 60);
@@ -221,243 +75,127 @@ function fmt(hour) {
 }
 
 const sections = [
-  {
-    name: "Turkey", color: "#FFD700", temp: "170°C",
-    events: [
-      { type: "dot", time: 9.333, label: "09:20 Room Temp starts", filled: true },
-      { type: "bar", start: 11.333, end: 13.083, label: "In Oven" },
-      { type: "dot", time: 12.583, label: "12:35 Turn + bacon" },
-      { type: "label", time: 13.29, label: "13:05 Rest 25 min" }
-    ]
-  },
-  {
-    name: "Vegetables", color: "#4FC3F7", temp: "170°C",
-    sub: [
-      { name: "Potatoes", events: [
-        { type: "bar", start: 12.0, end: 13.5, label: "In Oven" },
-        { type: "dot", time: 13.0, label: "13:00 Squash/Season" }
-      ]},
-      { name: "Carrots & Parsnips", events: [
-        { type: "bar", start: 12.667, end: 13.5, label: "In Oven", labelOffset: -40 },
-        { type: "dot", time: 13.167, label: "13:10 Turn" }
-      ]},
-      { name: "Sprouts", events: [
-        { type: "bar", start: 13.25, end: 13.5, label: "Fry" }
-      ]},
-      { name: "Red Cabbage", events: [
-        { type: "bar", start: 13.083, end: 13.5, label: "Medium Hob" }
-      ]}
-    ]
-  },
-  {
-    name: "Bread Sauce", color: "#AB47BC",
-    events: [
-      { type: "bar", start: 13.083, end: 13.5, label: "Medium Hob" }
-    ]
-  },
-  {
-    name: "Pigs in Blankets", color: "#EF5350", temp: "200°C",
-    events: [
-      { type: "bar", start: 13.167, end: 13.5, label: "In Oven" }
-    ]
-  },
-  {
-    name: "Stuffing", color: "#66BB6A", temp: "170°C",
-    events: [
-      { type: "bar", start: 12.5, end: 13.5, label: "In Oven" },
-      { type: "dot", time: 13.25, label: "13:15 Unwrap" }
-    ]
-  },
-  {
-    name: "Dessert", color: "#FF9800",
-    events: [
-      { type: "dot", time: 9.333, label: "09:20 Defrost", filled: true }
-    ]
-  },
-  {
-    name: "Gravy", color: "#8D6E63",
-    events: [
-      { type: "bar", start: 13.167, end: 13.5, label: "Medium Hob" },
-      { type: "dot", time: 13.167, label: "13:10 Add Turkey Juices" }
-    ]
-  }
+  { name: "Turkey", color: "#FFD700", temp: "170°C", events: [
+    { type: "dot", time: 9.333, label: "09:20 Room Temp starts", filled: true },
+    { type: "bar", start: 11.333, end: 13.083, label: "In Oven" },
+    { type: "dot", time: 12.583, label: "12:35 Turn + bacon" },
+    { type: "label", time: 13.29, label: "13:05 Rest 25 min" }
+  ]},
+  { name: "Vegetables", color: "#4FC3F7", temp: "170°C", sub: [
+    { name: "Potatoes", events: [{ type: "bar", start: 12.0, end: 13.5, label: "In Oven" }, { type: "dot", time: 13.0, label: "13:00 Squash/Season" }] },
+    { name: "Carrots & Parsnips", events: [{ type: "bar", start: 12.667, end: 13.5, label: "In Oven", labelOffset: -40 }, { type: "dot", time: 13.167, label: "13:10 Turn" }] },
+    { name: "Sprouts", events: [{ type: "bar", start: 13.25, end: 13.5, label: "Fry" }] },
+    { name: "Red Cabbage", events: [{ type: "bar", start: 13.083, end: 13.5, label: "Medium Hob" }] }
+  ]},
+  { name: "Bread Sauce", color: "#AB47BC", events: [{ type: "bar", start: 13.083, end: 13.5, label: "Medium Hob" }] },
+  { name: "Pigs in Blankets", color: "#EF5350", temp: "200°C", events: [{ type: "bar", start: 13.167, end: 13.5, label: "In Oven" }] },
+  { name: "Stuffing", color: "#66BB6A", temp: "170°C", events: [{ type: "bar", start: 12.5, end: 13.5, label: "In Oven" }, { type: "dot", time: 13.25, label: "13:15 Unwrap" }] },
+  { name: "Dessert", color: "#FF9800", events: [{ type: "dot", time: 9.333, label: "09:20 Defrost", filled: true }] },
+  { name: "Gravy", color: "#8D6E63", events: [{ type: "bar", start: 13.167, end: 13.5, label: "Medium Hob" }, { type: "dot", time: 13.167, label: "13:10 Add Turkey Juices" }] }
 ];
 
 const completed = JSON.parse(localStorage.getItem("xmas2026-completed") || "{}");
-
-function saveCompleted() {
-  localStorage.setItem("xmas2026-completed", JSON.stringify(completed));
-}
+function saveCompleted() { localStorage.setItem("xmas2026-completed", JSON.stringify(completed)); }
 
 function render() {
   const container = document.getElementById("container");
   const timeAxis = document.getElementById("timeAxis");
   const sectionsEl = document.getElementById("sections");
-
   timeAxis.innerHTML = '<div class="time-line"></div>';
   for (let h = 9; h <= 13; h++) {
     const pct = hourToPercent(h);
-    timeAxis.innerHTML += `<div class="tick" style="left:${pct}%"></div>`;
-    timeAxis.innerHTML += `<div class="tick-label" style="left:${pct}%">${fmt(h)}</div>`;
+    timeAxis.innerHTML += `<div class="tick" style="left:${pct}%"></div><div class="tick-label" style="left:${pct}%">${fmt(h)}</div>`;
   }
   const pct1330 = hourToPercent(13.5);
-  timeAxis.innerHTML += `<div class="tick" style="left:${pct1330}%"></div>`;
-  timeAxis.innerHTML += `<div class="tick-label" style="left:${pct1330}%">13:30</div>`;
-  timeAxis.innerHTML += `<div class="ready-label" style="left:${pct1330}%">READY</div>`;
-
-  for (let h = 9; h < 14; h++) {
-    for (let q of [0.25, 0.5, 0.75]) {
-      const t = h + q;
-      if (t <= 13.5) {
-        const pct = hourToPercent(t);
-        timeAxis.innerHTML += `<div class="tick minor" style="left:${pct}%"></div>`;
-      }
-    }
+  timeAxis.innerHTML += `<div class="tick" style="left:${pct1330}%"></div><div class="tick-label" style="left:${pct1330}%">13:30</div><div class="ready-label" style="left:${pct1330}%">READY</div>`;
+  for (let h = 9; h < 14; h++) for (let q of [0.25,0.5,0.75]) {
+    const t = h + q; if (t <= 13.5) timeAxis.innerHTML += `<div class="tick minor" style="left:${hourToPercent(t)}%"></div>`;
   }
-
   sectionsEl.innerHTML = "";
   let eventId = 0;
-
   function addEvents(parent, events, color) {
     events.forEach(ev => {
       const id = "ev" + (eventId++);
       const isDone = completed[id];
       if (ev.type === "bar") {
-        const left = hourToPercent(ev.start);
-        const widthPct = hourToPercent(ev.end) - left;
+        const left = hourToPercent(ev.start), widthPct = hourToPercent(ev.end) - left;
         const div = document.createElement("div");
         div.className = "bar" + (isDone ? " completed" : "");
-        div.style.left = left + "%";
-        div.style.width = widthPct + "%";
-        div.style.background = color;
-        div.textContent = ev.label;
-        div.dataset.id = id;
-        div.onclick = () => toggle(id, div);
+        div.style.left = left + "%"; div.style.width = widthPct + "%"; div.style.background = color;
+        div.textContent = ev.label; div.dataset.id = id; div.onclick = () => toggle(id, div);
         parent.appendChild(div);
       } else if (ev.type === "dot") {
         const left = hourToPercent(ev.time);
         const dot = document.createElement("div");
         dot.className = "dot" + (ev.filled ? " filled" : "") + (isDone ? " completed" : "");
-        dot.style.left = left + "%";
-        dot.style.color = color;
-        if (!ev.filled) dot.style.borderColor = color;
-        else dot.style.background = color;
-        dot.dataset.id = id;
-        dot.onclick = () => toggle(id, dot);
-        parent.appendChild(dot);
-
+        dot.style.left = left + "%"; dot.style.color = color;
+        if (!ev.filled) dot.style.borderColor = color; else dot.style.background = color;
+        dot.dataset.id = id; dot.onclick = () => toggle(id, dot); parent.appendChild(dot);
         const lab = document.createElement("div");
         lab.className = "event-label" + (isDone ? " completed" : "");
-        lab.style.left = left + "%";
-        lab.style.color = color;
-        lab.textContent = ev.label;
-        lab.dataset.id = id;
-        lab.onclick = () => toggle(id, lab);
-        parent.appendChild(lab);
+        lab.style.left = left + "%"; lab.style.color = color; lab.textContent = ev.label;
+        lab.dataset.id = id; lab.onclick = () => toggle(id, lab); parent.appendChild(lab);
       } else if (ev.type === "label") {
         const left = hourToPercent(ev.time);
         const lab = document.createElement("div");
         lab.className = "event-label" + (isDone ? " completed" : "");
-        lab.style.left = left + "%";
-        lab.style.color = color;
-        lab.textContent = ev.label;
-        lab.dataset.id = id;
-        lab.onclick = () => toggle(id, lab);
-        parent.appendChild(lab);
+        lab.style.left = left + "%"; lab.style.color = color; lab.textContent = ev.label;
+        lab.dataset.id = id; lab.onclick = () => toggle(id, lab); parent.appendChild(lab);
       }
     });
   }
-
   sections.forEach(sec => {
     if (sec.sub) {
-      const group = document.createElement("div");
-      group.style.margin = "10px 0";
-      const title = document.createElement("div");
-      title.className = "title-box";
-      title.style.background = sec.color;
-      title.innerHTML = `${sec.name}${sec.temp ? `<small>${sec.temp}</small>` : ""}`;
-      group.appendChild(title);
-
+      const group = document.createElement("div"); group.style.margin = "10px 0";
+      const title = document.createElement("div"); title.className = "title-box"; title.style.background = sec.color;
+      title.innerHTML = `${sec.name}${sec.temp ? `<small>${sec.temp}</small>` : ""}`; group.appendChild(title);
       sec.sub.forEach(sub => {
-        const row = document.createElement("div");
-        row.className = "section";
-        row.style.marginLeft = "20px";
-        const area = document.createElement("div");
-        area.className = "timeline-area";
-        area.style.color = sec.color;
-        const line = document.createElement("div");
-        line.className = "timeline-line";
-        line.style.background = sec.color;
-        area.appendChild(line);
-        const subLab = document.createElement("div");
-        subLab.className = "sub-label";
-        subLab.style.color = sec.color;
-        subLab.textContent = sub.name;
-        area.appendChild(subLab);
-        addEvents(area, sub.events, sec.color);
-        row.appendChild(area);
-        group.appendChild(row);
+        const row = document.createElement("div"); row.className = "section"; row.style.marginLeft = "20px";
+        const area = document.createElement("div"); area.className = "timeline-area"; area.style.color = sec.color;
+        const line = document.createElement("div"); line.className = "timeline-line"; line.style.background = sec.color; area.appendChild(line);
+        const subLab = document.createElement("div"); subLab.className = "sub-label"; subLab.style.color = sec.color; subLab.textContent = sub.name; area.appendChild(subLab);
+        addEvents(area, sub.events, sec.color); row.appendChild(area); group.appendChild(row);
       });
       sectionsEl.appendChild(group);
     } else {
-      const row = document.createElement("div");
-      row.className = "section";
-      const title = document.createElement("div");
-      title.className = "title-box";
-      title.style.background = sec.color;
-      title.innerHTML = `${sec.name}${sec.temp ? `<small>${sec.temp}</small>` : ""}`;
-      row.appendChild(title);
-
-      const area = document.createElement("div");
-      area.className = "timeline-area";
-      const line = document.createElement("div");
-      line.className = "timeline-line";
-      line.style.background = sec.color;
-      area.appendChild(line);
-      addEvents(area, sec.events, sec.color);
-      row.appendChild(area);
-      sectionsEl.appendChild(row);
+      const row = document.createElement("div"); row.className = "section";
+      const title = document.createElement("div"); title.className = "title-box"; title.style.background = sec.color;
+      title.innerHTML = `${sec.name}${sec.temp ? `<small>${sec.temp}</small>` : ""}`; row.appendChild(title);
+      const area = document.createElement("div"); area.className = "timeline-area";
+      const line = document.createElement("div"); line.className = "timeline-line"; line.style.background = sec.color; area.appendChild(line);
+      addEvents(area, sec.events, sec.color); row.appendChild(area); sectionsEl.appendChild(row);
     }
   });
-
   updateNowLine();
 }
-
-function toggle(id, el) {
-  completed[id] = !completed[id];
-  saveCompleted();
-  render();
-}
-
+function toggle(id) { completed[id] = !completed[id]; saveCompleted(); render(); }
 function updateNowLine() {
-  const now = new Date();
-  const diffMs = now - TARGET;
-  const hours = diffMs / (1000 * 60 * 60);
-  const nowLine = document.getElementById("nowLine");
-  const nowLabel = document.getElementById("nowLabel");
+  const now = new Date(), hours = (now - TARGET) / 3600000;
+  const nowLine = document.getElementById("nowLine"), nowLabel = document.getElementById("nowLabel");
   const container = document.getElementById("container");
-
-  if (hours < START_HOUR) {
-    nowLine.style.left = AXIS_LEFT + "px";
-    nowLabel.textContent = "Before start";
-  } else if (hours > END_HOUR) {
-    nowLine.style.left = (container.offsetWidth - AXIS_RIGHT_MARGIN) + "px";
-    nowLabel.textContent = "After ready";
-  } else {
-    const x = hourToX(hours, container.offsetWidth);
-    nowLine.style.left = x + "px";
-    const h = Math.floor(hours);
-    const m = Math.floor((hours - h) * 60);
-    nowLabel.textContent = `Now ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')} UTC`;
+  if (hours < START_HOUR) { nowLine.style.left = AXIS_LEFT + "px"; nowLabel.textContent = "Before start"; }
+  else if (hours > END_HOUR) { nowLine.style.left = (container.offsetWidth - AXIS_RIGHT_MARGIN) + "px"; nowLabel.textContent = "After ready"; }
+  else {
+    nowLine.style.left = hourToX(hours, container.offsetWidth) + "px";
+    const h = Math.floor(hours), m = Math.floor((hours - h) * 60);
+    nowLabel.textContent = `Now ${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")} UTC`;
   }
-  const sectionsEl = document.getElementById("sections");
-  nowLine.style.height = (sectionsEl.offsetHeight + 80) + "px";
+  nowLine.style.height = (document.getElementById("sections").offsetHeight + 80) + "px";
   nowLine.style.top = "40px";
 }
-
-window.addEventListener("resize", render);
+function fitToWindow() {
+  const content = document.getElementById("scaleContent");
+  const wrapper = content.parentElement;
+  const designW = 1800, designH = 1100;
+  const scale = Math.min(wrapper.clientWidth / designW, wrapper.clientHeight / designH);
+  content.style.transform = `scale(${scale})`;
+  content.style.width = designW + "px";
+  content.style.height = designH + "px";
+}
+window.addEventListener("resize", () => { fitToWindow(); updateNowLine(); });
 setInterval(updateNowLine, 1000);
 render();
+fitToWindow();
 </script>
 </body>
 </html>
