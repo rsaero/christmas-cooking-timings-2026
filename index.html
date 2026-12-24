@@ -13,7 +13,7 @@
   h1 { margin: 0; font-size: 2rem; }
   .subtitle { color: #aaa; margin-top: 6px; font-size: 0.95rem; }
   .container { position: relative; width: 1800px; margin: 10px auto 40px; padding: 0 20px 40px; }
-  .time-axis { position: relative; height: 50px; margin-left: 360px; margin-right: 40px; }
+  .time-axis { position: relative; height: 50px; margin-left: 340px; margin-right: 40px; }
   .time-line { position: absolute; top: 30px; left: 0; right: 0; height: 3px; background: white; }
   .tick { position: absolute; top: 22px; width: 2px; height: 16px; background: white; }
   .tick.minor { height: 10px; top: 25px; background: #ddd; width: 1px; }
@@ -26,6 +26,7 @@
   .timeline-line { position: absolute; top: 50%; left: 0; right: 0; height: 2px; transform: translateY(-50%); }
   .bar { position: absolute; top: 50%; height: 28px; transform: translateY(-50%); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #111; cursor: pointer; border-radius: 2px; user-select: none; }
   .bar.completed { opacity: 0.45; text-decoration: line-through; }
+  .bar-start { position: absolute; top: -20px; font-size: 11px; white-space: nowrap; transform: translateX(-50%); color: inherit; }
   .dot { position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%; transform: translate(-50%, -50%); cursor: pointer; border: 2px solid currentColor; background: #1a1a2e; }
   .dot.filled { background: currentColor; }
   .dot.completed { opacity: 0.4; }
@@ -59,7 +60,7 @@
 const START_HOUR = 9;
 const END_HOUR = 13.5;
 const TOTAL = END_HOUR - START_HOUR;
-const AXIS_LEFT = 360;
+const AXIS_LEFT = 340;
 const AXIS_RIGHT_MARGIN = 40;
 const TARGET = new Date(Date.UTC(2026, 11, 25, 0, 0, 0));
 
@@ -124,6 +125,13 @@ function render() {
         div.style.left = left + "%"; div.style.width = widthPct + "%"; div.style.background = color;
         div.textContent = ev.label; div.dataset.id = id; div.onclick = () => toggle(id, div);
         parent.appendChild(div);
+        // Start time label
+        const startLab = document.createElement("div");
+        startLab.className = "bar-start";
+        startLab.style.left = left + "%";
+        startLab.style.color = color;
+        startLab.textContent = fmt(ev.start);
+        parent.appendChild(startLab);
       } else if (ev.type === "dot") {
         const left = hourToPercent(ev.time);
         const dot = document.createElement("div");
