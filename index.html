@@ -159,7 +159,7 @@ function render() {
       const title = document.createElement("div"); title.className = "title-box"; title.style.background = sec.color;
       title.innerHTML = `${sec.name}${sec.temp ? `<small>${sec.temp}</small>` : ""}`; group.appendChild(title);
       sec.sub.forEach(sub => {
-        const row = document.createElement("div"); row.className = "section"; row.style.marginLeft = "20px";
+        const row = document.createElement("div"); row.className = "section";
         const area = document.createElement("div"); area.className = "timeline-area"; area.style.color = sec.color;
         const line = document.createElement("div"); line.className = "timeline-line"; line.style.background = sec.color; area.appendChild(line);
         const subLab = document.createElement("div"); subLab.className = "sub-label"; subLab.style.color = sec.color; subLab.textContent = sub.name; area.appendChild(subLab);
